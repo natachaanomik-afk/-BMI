@@ -1,0 +1,755 @@
+/* Global */
+:root{
+  --green-900:#064e2d;
+  --green-700:#15803d;
+  --green-500:#22c55e;
+  --muted:#f6fff7;
+  --card:#ffffff;
+  --radius:12px;
+  --maxw:980px;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background: linear-gradient(180deg,#f0fff5 0%, #ffffff 60%);
+  color: #08321a;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Container */
+.container{
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Landing page */
+.page-landing .landing-hero{
+    min-height: calc(100vh - 120px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:18px;
+    padding: 40px 20px;
+}
+
+.brand{
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing:-0.4px;
+    color:var(--text);
+    margin:0;
+}
+
+.lead{
+    margin:0;
+    color:var(--muted);
+    max-width:680px;
+}
+
+/* CTA buttons */
+.cta-group{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius: 12px;
+    font-weight:600;
+    transition:transform .12s ease, box-shadow .12s;
+    border:1px solid transparent;
+}
+.btn.primary{
+    background: linear-gradient(180deg,var(--accent),var(--accent-600));
+    color:white;
+    box-shadow: 0 6px 18px rgba(12,111,77,0.12);
+}
+.btn.ghost{
+    background:transparent;
+    color:var(--accent-600);
+    border:1px solid rgba(12,111,77,0.08);
+}
+
+/* Footer */
+.site-footer{
+    text-align:center;
+    padding:20px;
+    color:var(--muted);
+    font-size:0.9rem;
+}
+
+/* Header minimal for calculator page */
+.site-header.minimal{
+    background: transparent;
+    padding: 18px 0;
+    border-bottom: none;
+}
+.site-header.minimal .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+.site-header.minimal h1{font-size:1.1rem;margin:0}
+.link-back{color:var(--muted);font-size:0.95rem;text-decoration:none}
+
+/* Feature icons (clean cards) */
+.feature-icons{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:18px;
+    margin:18px 0 26px;
+}
+.icon-card{
+    background:var(--card);
+    border-radius:14px;
+    padding:16px;
+    text-align:center;
+    box-shadow: 0 6px 18px rgba(15,20,15,0.03);
+    transition:transform .14s ease, box-shadow .14s;
+}
+.icon-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,20,15,0.06)}
+.icon-image{width:88px;height:88px;border-radius:12px;object-fit:cover;margin:0 auto 10px;display:block}
+.icon-card h3{margin:0;font-size:0.98rem;color:var(--text)}
+
+/* Form (compact, in-card) */
+form{
+    background:var(--card);
+    padding:18px;
+    border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(12,20,12,0.04);
+    max-width:520px;
+    margin: 18px auto;
+    border:1px solid rgba(12,111,77,0.04);
+}
+label{display:block;margin-bottom:12px;color:var(--muted);font-size:0.95rem}
+input,select{
+    width:100%;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid rgba(15,20,15,0.06);
+    background:transparent;
+    font-size:1rem;
+    color:var(--text);
+    margin-top:6px;
+}
+input:focus,select:focus{outline:none;box-shadow:0 6px 18px rgba(12,111,77,0.06);border-color:rgba(12,111,77,0.12)}
+
+/* Submit */
+button[type="submit"]{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    cursor:pointer;
+    background:var(--accent);
+    color:white;
+    font-weight:700;
+    margin-top:8px;
+    box-shadow:0 10px 22px rgba(12,111,77,0.12);
+}
+
+/* Result box compact */
+.result{
+    box-sizing:border-box;
+    width:100%;
+    margin:10px 0 0 0;
+    padding:10px 12px;
+    font-size:0.95rem;
+    color:var(--accent-600);
+    background:linear-gradient(180deg,#ffffff,#f8fffb);
+    border-radius:10px;
+    box-shadow:0 6px 18px rgba(12,111,77,0.04);
+    border:1px solid rgba(12,111,77,0.06);
+    line-height:1.3;
+}
+.result:empty{display:none}
+
+/* Info sections and tables — keep simple */
+.bmi-info{margin:26px auto;padding:18px;max-width:980px}
+.bmi-table table{width:100%;border-collapse:collapse}
+.bmi-table th,.bmi-table td{padding:10px;text-align:left;border-bottom:1px solid rgba(12,20,15,0.04)}
+.bmi-table th{background:transparent;color:var(--muted);font-weight:600}
+
+/* Landing hero (index.html) */
+.landing-hero{
+  max-width:var(--maxw);
+  margin:44px auto;
+  padding:28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(245,255,250,0.9));
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 14px 40px rgba(16,185,129,0.06);
+  border:1px solid rgba(22,163,74,0.06);
+}
+.brand{ font-size:1.75rem; color:var(--green-900); margin:0 0 6px; font-weight:700; }
+.lead{ margin:0 0 16px; color:#14532d; }
+.cta-group{ display:flex; gap:12px; justify-content:center; margin:16px 0 8px; flex-wrap:wrap; }
+.btn{ display:inline-block; padding:10px 18px; border-radius:10px; text-decoration:none; font-weight:600; cursor:pointer; }
+.btn.primary{ background:linear-gradient(90deg,var(--green-500),var(--green-700)); color:#fff; box-shadow:0 10px 30px rgba(16,185,129,0.08); }
+.btn.ghost{ background:transparent; color:var(--green-900); border:1px solid rgba(6,78,45,0.08); }
+
+/* Decorative background shapes (used optionally) */
+.bg-shape{
+  position:absolute; pointer-events:none; opacity:0.10; filter:blur(8px); z-index:0;
+}
+
+/* Calculator page layout */
+.calc-wrapper{
+  max-width:900px;
+  margin:28px auto;
+  padding:20px;
+  display:block; /* เปลี่ยนจาก grid เป็น block / single column */
+  gap:20px;
+  align-items:start;
+}
+
+/* Left column: decorative icon cards (re-uses feature-icons look) */
+.side-cards{
+  display:flex; flex-direction:column; gap:12px;
+}
+.icon-card{
+  background:linear-gradient(145deg,#fff, #f6fff7);
+  border-radius:12px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 8px 20px rgba(16,185,129,0.04);
+  border:1px solid rgba(22,163,74,0.05);
+}
+.icon-image{ width:84px; height:84px; object-fit:cover; border-radius:12px; border:3px solid rgba(34,197,94,0.12); }
+
+/* Right column: main calc card */
+.calc-card{
+  background:var(--card);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 14px 40px rgba(6,78,45,0.06);
+  border:1px solid rgba(22,163,74,0.06);
+}
+.calc-card h2{ margin:0 0 6px; color:var(--green-900); font-size:1.25rem; }
+
+/* Form */
+.calc-form{ display:flex; flex-direction:column; gap:12px; }
+.row{ display:flex; gap:10px; }
+.field{ flex:1; display:flex; flex-direction:column; gap:6px; }
+label{ font-size:0.95rem; color:#14532d; font-weight:600; }
+input[type="number"], select{
+  padding:10px 12px; border-radius:10px; border:1px solid #e6f4ea; font-size:1rem; background:#fff;
+}
+input:focus, select:focus{ outline:none; border-color:var(--green-500); box-shadow:0 0 0 6px rgba(34,197,94,0.06); }
+
+.actions{ display:flex; gap:10px; margin-top:6px; }
+.btn-calc{ flex:1; background:linear-gradient(90deg,var(--green-500),var(--green-700)); color:#fff; border:none; padding:12px 14px; border-radius:10px; font-weight:700; cursor:pointer; }
+.btn-reset{ background:transparent; border:1px solid rgba(6,78,45,0.08); color:var(--green-900); padding:10px 12px; border-radius:10px; cursor:pointer; }
+
+/* Result box inline under form */
+.result{
+  margin-top:6px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#ffffff,#f7fff7);
+  border:1px solid rgba(22,163,74,0.06);
+  color:var(--green-900);
+  font-weight:600;
+}
+
+/* small helper text */
+.helper{ font-size:0.92rem; color:#3f6b52; }
+
+/* Background decorative floating shapes (no HTML change needed) */
+body.page-landing {
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	align-items: center;     /* กึ่งกลางแนวนอน */
+	justify-content: center; /* กึ่งกลางแนวตั้ง */
+	min-height: 100vh;
+	padding-top: 12px; /* ให้มีช่องว่างด้านบนเล็กน้อย เพื่อไม่ชน top-ribbon */
+}
+
+/* big soft blobs */
+body.page-landing::before,
+body.page-landing::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+	z-index: 0;
+	border-radius: 50%;
+	filter: blur(28px);
+	opacity: 0.16;
+	transition: transform .6s ease;
+}
+
+body.page-landing::before {
+	left: -12%;
+	top: -8%;
+	width: 480px;
+	height: 480px;
+	background: radial-gradient(circle at 30% 30%, rgba(34,197,94,0.22), rgba(16,185,129,0.06) 40%, transparent 60%);
+	animation: floatSlow 9s ease-in-out infinite;
+}
+
+body.page-landing::after {
+	right: -10%;
+	bottom: -6%;
+	width: 380px;
+	height: 380px;
+	background: radial-gradient(circle at 70% 40%, rgba(16,185,129,0.12), rgba(34,197,94,0.04) 40%, transparent 70%);
+	animation: floatSlow 12s ease-in-out infinite;
+}
+
+/* subtle parallax on hero hover (desktop) */
+.landing-hero {
+	position: relative;
+	z-index: 10;
+	transition: transform .28s ease, box-shadow .28s ease;
+}
+.landing-hero:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 22px 60px rgba(16,185,129,0.10);
+}
+
+/* Brand & lead entrance */
+.brand {
+	display:inline-block;
+	animation: fadeUp .6s cubic-bezier(.2,.9,.2,1) both;
+}
+.lead {
+	animation: fadeUp .7s cubic-bezier(.2,.9,.2,1) both;
+	animation-delay: .08s;
+}
+
+/* CTA button animations */
+.btn {
+	transition: transform .18s ease, box-shadow .18s ease, opacity .12s;
+}
+.btn.primary:hover {
+	transform: translateY(-6px) scale(1.02);
+	box-shadow: 0 18px 40px rgba(16,185,129,0.18);
+}
+.btn.primary:active {
+	transform: translateY(-2px) scale(0.998);
+	box-shadow: 0 8px 22px rgba(16,185,129,0.12);
+}
+
+/* micro-floating for CTA group */
+.cta-group .btn.primary {
+	animation: gentlePulse 6s ease-in-out infinite;
+	animation-delay: 1s;
+}
+
+/* result pop-in */
+.result {
+	animation: popIn .22s cubic-bezier(.2,.9,.2,1);
+}
+
+/* ปรับความคมชัดและความเข้มของกรอบ landing hero */
+.landing-hero{
+	border-radius:18px;
+	border: 2px solid rgba(6,78,45,0.18); /* เพิ่มความหนาและความเข้มของเส้นกรอบ */
+	box-shadow: 0 20px 60px rgba(6,78,45,0.12); /* เงาชัดขึ้น */
+	padding: 36px;
+}
+
+/* floating decorative circles (HTML เพิ่ม <div class="floating-circle ...">) */
+.floating-circle {
+	position: absolute;
+	border-radius: 50%;
+	pointer-events: none;
+	opacity: 0.18;
+	filter: blur(10px) saturate(1.05);
+	transform-origin: center;
+	z-index: 0;
+	animation: floatDrift 12s ease-in-out infinite;
+	transition: transform .4s ease;
+}
+
+/* แต่งแต่ละวงให้มีขนาด/ตำแหน่ง/สีต่างกัน */
+.floating-circle.circle-1 {
+	width: 420px;
+	height: 420px;
+	left: -140px;
+	top: -100px;
+	background: radial-gradient(circle at 30% 30%, rgba(34,197,94,0.30), rgba(16,185,129,0.06) 45%, transparent 65%);
+	animation-duration: 14s;
+}
+.floating-circle.circle-2 {
+	width: 300px;
+	height: 300px;
+	right: -110px;
+	top: -50px;
+	background: radial-gradient(circle at 70% 40%, rgba(16,185,129,0.18), rgba(34,197,94,0.04) 45%, transparent 70%);
+	animation-duration: 10s;
+	animation-delay: 1.2s;
+}
+.floating-circle.circle-3 {
+	width: 180px;
+	height: 180px;
+	right: 4%;
+	bottom: -70px;
+	background: radial-gradient(circle at 50% 50%, rgba(34,197,94,0.12), rgba(16,185,129,0.03) 60%, transparent 80%);
+	animation-duration: 18s;
+	animation-delay: .6s;
+}
+
+/* เพิ่มความสว่างรอบๆ hero โดยใช้ pseudo-layer */
+.landing-hero::before {
+	content: "";
+	position: absolute;
+	inset: -40px;
+	z-index: -1;
+	border-radius: 20px;
+	background: radial-gradient(600px 200px at 50% 10%, rgba(34,197,94,0.06), transparent 25%);
+	pointer-events: none;
+}
+
+/* เพิ่มอนิเมชันการลอย */
+@keyframes floatDrift {
+	0%   { transform: translateY(0) translateX(0) rotate(0); }
+	25%  { transform: translateY(-12px) translateX(8px) rotate(-1.2deg); }
+	50%  { transform: translateY(0) translateX(0) rotate(0); }
+	75%  { transform: translateY(10px) translateX(-6px) rotate(1.2deg); }
+	100% { transform: translateY(0) translateX(0) rotate(0); }
+}
+
+/* เน้นความคมชัดของข้อความหัวข้อ (brand) ให้คมขึ้นเมื่อมีวงกลมพื้นหลัง */
+.brand{
+	position: relative;
+	z-index: 2;
+	color: var(--green-900); /* ย้ำสีเขียวเข้ม */
+	text-shadow: 0 3px 12px rgba(6,78,45,0.06);
+}
+
+/* ถ้าผู้ใช้ต้องการลด motion ให้เคารพ prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+	.floating-circle, .landing-hero::before, .landing-hero, .brand { animation: none !important; transition: none !important; transform: none !important; }
+}
+
+@media (max-width:640px){
+    .brand{font-size:1.5rem}
+    .container{padding:16px}
+    form{padding:14px;margin:14px 12px}
+    .feature-icons{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:920px){
+  .calc-wrapper{ grid-template-columns:1fr; padding:14px; }
+  .side-cards{ flex-direction:row; justify-content:center; }
+  .icon-card{ width:120px; }
+  .landing-hero { padding:20px; margin:24px; }
+	.brand { font-size:1.4rem; }
+}
+
+/* ปรับให้ calc-wrapper เป็นคอลัมน์เดียว (ช่องซ้ายถูกลบ) */
+.calc-wrapper{
+    max-width:900px;
+    margin:28px auto;
+    padding:20px;
+    display:block; /* เปลี่ยนจาก grid เป็น block / single column */
+    gap:20px;
+    align-items:start;
+}
+
+/* พื้นที่ตกแต่งรอบๆ กล่องคำนวณ */
+.decor-area {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    margin-bottom: 8px;
+    pointer-events: none;
+}
+
+/* พื้นฐานขององค์ประกอบตกแต่ง */
+.anim-decor {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(6px) saturate(1.05);
+    opacity: 0.9;
+    mix-blend-mode: multiply;
+}
+
+/* วงกลมลอย 2 ชุด */
+.anim-decor.decor-circle.a {
+    width: 180px;
+    height: 180px;
+    left: -40px;
+    top: -20px;
+    background: radial-gradient(circle at 30% 30%, rgba(34,197,94,0.28), rgba(16,185,129,0.06));
+    animation: floatTiny 8s ease-in-out infinite;
+}
+.anim-decor.decor-circle.b {
+    width: 120px;
+    height: 120px;
+    right: -20px;
+    top: 10px;
+    background: radial-gradient(circle at 70% 40%, rgba(16,185,129,0.22), rgba(34,197,94,0.04));
+    animation: floatTiny 10s ease-in-out infinite;
+    animation-delay: 1.6s;
+}
+
+/* รูปดัมเบล (แต่งด้วย pseudo-like structure) */
+.anim-decor.decor-dumbbell {
+    width: 220px;
+    height: 28px;
+    left: 50%;
+    top: 36px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, rgba(6,78,45,0.95), rgba(34,197,94,0.75));
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(6,78,45,0.12);
+    animation: swing 6s ease-in-out infinite;
+}
+.anim-decor.decor-dumbbell::before,
+.anim-decor.decor-dumbbell::after{
+    content: "";
+    position: absolute;
+    top: -8px;
+    width: 40px;
+    height: 44px;
+    background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.12), rgba(6,78,45,0.9));
+    border-radius: 8px;
+}
+.anim-decor.decor-dumbbell::before { left: -34px; }
+.anim-decor.decor-dumbbell::after { right: -34px; }
+
+/* keyframes */
+@keyframes floatTiny {
+    0% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-8px) scale(1.02); }
+    50% { transform: translateY(0) scale(1); }
+    75% { transform: translateY(6px) scale(0.99); }
+    100% { transform: translateY(0) scale(1); }
+}
+@keyframes swing {
+    0% { transform: translateX(-50%) rotate(0deg); }
+    25% { transform: translateX(-50%) rotate(-4deg); }
+    50% { transform: translateX(-50%) rotate(0deg); }
+    75% { transform: translateX(-50%) rotate(4deg); }
+    100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+/* TOP RIBBON: แถบด้านบนมีเส้นสีเขียวเคลื่อนไหว */
+.top-ribbon {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 12px;
+	z-index: 9999;
+	overflow: hidden;
+	pointer-events: none;
+}
+.ribbon-anim {
+	position: absolute;
+	inset: 0;
+	/* ใช้ gradient หลายสีและขยับพื้นหลังเพื่อให้เกิดแถบเคลื่อนไหว */
+	background: linear-gradient(90deg,
+		rgba(6,78,45,0.98) 0%,
+		rgba(34,197,94,0.95) 25%,
+		rgba(255,255,255,0.06) 26%,
+		rgba(16,185,129,0.95) 50%,
+		rgba(34,197,94,0.95) 75%,
+		rgba(6,78,45,0.98) 100%);
+	background-size: 300% 100%;
+	transform: skewY(-4deg) translateY(-2px);
+	box-shadow: 0 6px 14px rgba(6,78,45,0.12);
+	animation: ribbonSlide 8s linear infinite;
+	opacity: 0.96;
+}
+
+/* Landing hero: เพิ่มความคมชัดของกรอบและสี */
+.landing-hero {
+	/* ลดขนาดกรอบให้พอดีและเป็นสี่เหลี่ยมกะทัดรัด */
+	width: min(680px, 92%);
+	max-width: 680px;
+	margin: 0;                /* ถูกจัดกึ่งกลางโดย body */
+	padding: 28px;      /* ลด padding ลงเล็กน้อย */
+	border-radius: 14px;
+	background: linear-gradient(180deg, #ffffff 0%, #f2fff6 40%, #ecfff6 100%);
+	border: 2.5px solid rgba(6,78,45,0.24); /* ขอบชัดขึ้น */
+	box-shadow: 0 28px 80px rgba(6,78,45,0.16); /* เงาชัดขึ้น */
+	position: relative;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	animation: heroEnter .7s cubic-bezier(.2,.9,.2,1);
+	transform: translateX(20px) translateY(10px); /* เลื่อนขวา 20px ลง 10px */
+}
+
+/* Pulse glow effect รอบกรอบ */
+.landing-hero::after {
+	content: "";
+	position: absolute;
+	inset: -8px;
+	border-radius: 16px;
+	border: 1px solid rgba(34,197,94,0.2);
+	pointer-events: none;
+	animation: pulseGlow 3s ease-in-out infinite;
+	z-index: -1;
+}
+
+/* Brand animation */
+.brand {
+	font-size: 1.5rem;
+	margin-bottom: 6px;
+	color: #043927;
+	text-shadow: 0 6px 24px rgba(4,57,39,0.08);
+	letter-spacing: -0.6px;
+	animation: slideDownFade .6s cubic-bezier(.2,.9,.2,1) both;
+}
+
+/* CTA group animation */
+.cta-group {
+	animation: slideUpFade .7s cubic-bezier(.2,.9,.2,1) both;
+	animation-delay: .15s;
+}
+
+/* Buttons with enhanced hover */
+.btn {
+	transition: all .2s cubic-bezier(.2,.9,.2,1);
+	position: relative;
+}
+
+.btn.primary {
+	animation: buttonBounce 2.4s ease-in-out infinite;
+	animation-delay: .8s;
+}
+
+.btn.primary:hover {
+	transform: translateY(-8px) scale(1.04);
+	box-shadow: 0 22px 50px rgba(16,185,129,0.22);
+	filter: brightness(1.08);
+}
+
+.btn.primary:active {
+	transform: translateY(-3px) scale(0.99);
+	box-shadow: 0 10px 28px rgba(16,185,129,0.14);
+}
+
+.btn.ghost {
+	animation: slideUpFade .7s cubic-bezier(.2,.9,.2,1) both;
+	animation-delay: .25s;
+}
+
+.btn.ghost:hover {
+	transform: translateY(-4px);
+	background: rgba(6,78,45,0.04);
+	border-color: rgba(6,78,45,0.16);
+	box-shadow: 0 12px 30px rgba(6,78,45,0.08);
+}
+
+/* Small note animation */
+.small-note {
+	animation: fadeInUp .8s cubic-bezier(.2,.9,.2,1) both;
+	animation-delay: .35s;
+	opacity: 0.9;
+}
+
+/* Footer centered */
+.site-footer {
+	text-align: center;
+	width: 100%;
+	margin-top: 20px;
+	padding: 12px;
+	animation: fadeIn .9s ease-in-out;
+	animation-delay: .5s;
+}
+
+/* Keyframes */
+@keyframes heroEnter {
+	from {
+		opacity: 0;
+		transform: translateY(20px) scale(.95);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@keyframes slideDownFade {
+	from {
+		opacity: 0;
+		transform: translateY(-12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideUpFade {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes buttonBounce {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-6px); }
+}
+
+@keyframes pulseGlow {
+	0%, 100% {
+		box-shadow: 0 0 0 0 rgba(34,197,94,0.2), inset 0 0 0 1px rgba(34,197,94,0.1);
+		opacity: 1;
+	}
+	50% {
+		box-shadow: 0 0 0 8px rgba(34,197,94,0), inset 0 0 0 1px rgba(34,197,94,0.2);
+		opacity: 0.8;
+	}
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+	.landing-hero {
+		width: calc(94%);
+		padding: 20px;
+		border-radius: 12px;
+	}
+	.brand { font-size: 1.2rem; }
+	.floating-circle.circle-1 { left: -100px; top: -60px; width: 300px; height: 300px; }
+	.floating-circle.circle-2 { right: -80px; top: -30px; width: 220px; height: 220px; }
+	.floating-circle.circle-3 { right: 6%; bottom: -40px; width: 120px; height: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.landing-hero, .brand, .cta-group, .btn, .small-note, .site-footer,
+	.landing-hero::after, .btn.primary { 
+		animation: none !important; 
+		transition: none !important; 
+	}
+}
+
+/* End of file */

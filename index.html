@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>หน้าหลัก — เครื่องคำนวณ BMI</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-landing">
+	<!-- แถบด้านบนมีองค์ประกอบเคลื่อนไหว (ribbon) -->
+	<div class="top-ribbon" aria-hidden="true">
+		<div class="ribbon-anim" aria-hidden="true"></div>
+	</div>
+
+	<!-- เพิ่มวงกลมลอยตกแต่งพื้นหลัง -->
+	<div class="floating-circle circle-1" aria-hidden="true"></div>
+	<div class="floating-circle circle-2" aria-hidden="true"></div>
+	<div class="floating-circle circle-3" aria-hidden="true"></div>
+
+	<main class="landing-hero">
+		<h1 class="brand">โปรแกรมคำนวณ BMI</h1>
+		<!-- ข้อความรองถูกลบตามคำขอ -->
+		<nav class="cta-group" aria-label="การนำทางหลัก">
+			<a class="btn primary" href="calculator.html">เริ่มคำนวณ</a>
+			<a class="btn ghost" href="#about">เกี่ยวกับ BMI</a>
+		</nav>
+
+		<p class="small-note" id="about">
+			ค่าดัชนีมวลกาย (BMI) ช่วยประเมินภาวะน้ำหนักตัวสำหรับผู้ใหญ่ — ข้อมูลเพื่อการอ้างอิงเท่านั้น
+		</p>
+	</main>
+
+	<footer class="site-footer">
+		<small>© <span id="year"></span> เครื่องคำนวณ BMI — สไตล์มินิมอล</small>
+	</footer>
+
+	<script>
+		// แค่ใส่ปีปัจจุบัน
+		document.getElementById('year').textContent = new Date().getFullYear();
+	</script>
+</body>
+</html>

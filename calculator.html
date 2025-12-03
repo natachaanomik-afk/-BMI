@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>คำนวณ BMI — โปรแกรมคำนวณ BMI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="calc-wrapper">
+    <!-- ตกแต่งเคลื่อนไหวแทนช่องซ้าย -->
+    <div class="decor-area" aria-hidden="true">
+      <div class="anim-decor decor-circle a"></div>
+      <div class="anim-decor decor-circle b"></div>
+      <div class="anim-decor decor-dumbbell"></div>
+    </div>
+ 
+    <section class="calc-card" aria-labelledby="calcTitle">
+      <h2 id="calcTitle">เครื่องคำนวณค่า BMI</h2>
+      <p class="helper">กรอกส่วนสูงเป็นเซนติเมตร และน้ำหนักเป็นกิโลกรัม แล้วกด "คำนวณ BMI"</p>
+
+      <form id="bmiCalc" class="calc-form">
+        <div class="row">
+          <div class="field">
+            <label for="height">ส่วนสูง (ซม.)</label>
+            <input id="height" type="number" min="50" max="300" step="0.1" required>
+          </div>
+          <div class="field">
+            <label for="weight">น้ำหนัก (กก.)</label>
+            <input id="weight" type="number" min="10" max="500" step="0.1" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="sex">เพศ (ไม่บังคับ)</label>
+            <select id="sex">
+              <option value="">ไม่ระบุ</option>
+              <option value="male">ชาย</option>
+              <option value="female">หญิง</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="age">อายุ (ไม่บังคับ)</label>
+            <input id="age" type="number" min="10" max="120" step="1">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="doCalc" type="button" class="btn-calc">คำนวณ BMI</button>
+          <button id="resetBtn" type="button" class="btn-reset">รีเซ็ต</button>
+        </div>
+
+        <div id="resultBox" class="result" aria-live="polite" hidden></div>
+
+        <!-- ข้อมูล/คำอธิบายเพิ่มเติมเกี่ยวกับ BMI (แสดงเมื่อมีการคำนวณ) -->
+        <section id="moreInfo" class="bmi-info" aria-hidden="true">
+          <h3>เกี่ยวกับค่าดัชนีมวลกาย (BMI)</h3>
+          <p>BMI (Body Mass Index) คำนวณจากน้ำหนัก (กก.) หารด้วยกำลังสองของส่วนสูง (ม.). ค่านี้ใช้เป็นตัวชี้วัดคร่าว ๆ เพื่อประเมินภาวะน้ำหนักตัวในผู้ใหญ่.</p>
+
+          <div class="bmi-table" aria-hidden="false">
+            <table>
+              <thead>
+                <tr><th>BMI (กก./ม²)</th><th>การแปลผล (สำหรับคนเอเชีย)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>น้อยกว่า 18.5</td><td>น้ำหนักน้อย — เพิ่มโภชนาการ</td></tr>
+                <tr><td>18.5–22.9</td><td>ปกติ — รักษาสุขภาพ</td></tr>
+                <tr><td>23.0–24.9</td><td>น้ำหนักเกิน — ควรควบคุมน้ำหนัก</td></tr>
+                <tr><td>25.0–29.9</td><td>อ้วน — ปรับพฤติกรรม/ปรึกษา</td></tr>
+                <tr><td>≥ 30.0</td><td>อ้วนมาก — แนะนำปรึกษาแพทย์</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-top:10px">คำแนะนำทั่วไป</h4>
+          <div class="rec-cards">
+            <div class="rec-card"><h4>อาหาร</h4><ul><li>รับประทานครบหมู่</li><li>ลดน้ำตาลและไขมันอิ่มตัว</li></ul></div>
+            <div class="rec-card"><h4>การออกกำลังกาย</h4><ul><li>ออกกำลังกายแอโรบิค 150 นาที/สัปดาห์</li><li>เสริมสร้างกล้ามเนื้อ 2 ครั้ง/สัปดาห์</li></ul></div>
+            <div class="rec-card"><h4>การติดตาม</h4><ul><li>ชั่งน้ำหนักเป็นประจำ</li><li>ปรึกษาผู้เชี่ยวชาญเมื่อจำเป็น</li></ul></div>
+          </div>
+        </section>
+
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // classification (เกณฑ์สำหรับคนเอเชีย)
+    function classifyBMI(bmi){
+      if (bmi < 18.5) return {label:'น้ำหนักน้อย', color:'#0a66a6', advice:'เพิ่มพลังงานและโปรตีน ร่วมกับการฝึกแรงต้าน'};
+      if (bmi < 23) return {label:'ปกติ', color:'#16a34a', advice:'รักษาน้ำหนักและออกกำลังกายสม่ำเสมอ'};
+      if (bmi < 25) return {label:'ท้วม / น้ำหนักเกิน', color:'#d97706', advice:'ลดพลังงานรับเข้า และเพิ่มการเคลื่อนไหว'};
+      if (bmi < 30) return {label:'อ้วน (ระดับ 1-2)', color:'#b91c1c', advice:'ปรึกษานักโภชนาการ วางแผนลดน้ำหนัก'};
+      return {label:'อ้วนมาก', color:'#7f1d1d', advice:'ควรปรึกษาแพทย์/ผู้เชี่ยวชาญ'};
+    }
+
+    const doCalc = document.getElementById('doCalc');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultBox = document.getElementById('resultBox');
+    const moreInfo = document.getElementById('moreInfo');
+
+    doCalc.addEventListener('click', ()=>{
+      const h = parseFloat(document.getElementById('height').value);
+      const w = parseFloat(document.getElementById('weight').value);
+      const age = document.getElementById('age').value;
+      const sex = document.getElementById('sex').value;
+
+      resultBox.hidden = true;
+      if (!h || !w || h <= 0 || w <= 0){
+        resultBox.hidden = false;
+        resultBox.textContent = 'กรุณากรอกส่วนสูงและน้ำหนักให้ถูกต้อง';
+        resultBox.style.color = '#a04444';
+        return;
+      }
+
+      const m = h/100;
+      const bmi = +(w / (m*m)).toFixed(2);
+      const cls = classifyBMI(bmi);
+
+      let html = `ค่า BMI: <strong style="font-size:1.15rem">${bmi}</strong> — <span style="color:${cls.color}; font-weight:700">${cls.label}</span>`;
+      html += `<div style="margin-top:8px; font-weight:600; color:#14532d">คำแนะนำ: ${cls.advice}</div>`;
+      if (age) html += `<div class="helper" style="margin-top:6px">อายุ: ${age}</div>`;
+      if (sex) html += `<div class="helper">เพศ: ${sex === 'male' ? 'ชาย' : 'หญิง'}</div>`;
+
+      resultBox.innerHTML = html;
+      resultBox.hidden = false;
+      moreInfo.hidden = false;
+      // scroll into view on small screens
+      resultBox.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      document.getElementById('bmiCalc').reset();
+      resultBox.hidden = true;
+      moreInfo.hidden = true;
+    });
+  </script>
+</body>
+</html>
